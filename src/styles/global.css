@@ -1,0 +1,67 @@
+/* The dark sleeve of darko.io. The sources are its tokens.css and base.css. */
+:root {
+  --ground: #110c08;
+  --ink: #ede7dc;
+  --muted: #beb6ac;
+  --amber: #fcaa2b;
+  --amber-light: oklch(86% 0.14 80);
+  --rule: oklch(37% 0.016 60);
+
+  /* The sunset stripes of the wordmark, from top to bottom. */
+  --band-1: oklch(93% 0.15 100);
+  --band-2: oklch(81% 0.17 72);
+  --band-3: oklch(67% 0.2 45);
+  --band-4: oklch(55% 0.2 30);
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --page-max: 72rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+  scrollbar-color: var(--rule) var(--ground);
+  background: var(--ground);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  align-content: safe center;
+  min-height: 100svh;
+  margin: 0;
+  padding-block: 1.5rem;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* One column that cannot grow past the screen. */
+body > * {
+  min-width: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  color: var(--ground);
+  background: var(--amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}

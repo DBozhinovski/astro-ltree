@@ -1,75 +1,77 @@
 ---
-import { getCollection } from "astro:content";
-import SocialIcon from "../components/SocialIcon.astro";
+import "../styles/global.css";
+import Head from "../components/Head.astro";
+import MainLinks from "../components/MainLinks.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import Stage from "../components/Stage.astro";
 
-const bio = await getCollection("bio");
-const links = await getCollection("links");
-const socials = await getCollection("socials");
-
-const profile = bio[0];
-
-const { Content } = await profile.render();
+const name = "Darko Bozhinovski";
+const topic = "Engineering with LLMs";
+const aside = "(real projects, rough edges included)";
 ---
 
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>LTree | {profile.data.name}</title>
-  </head>
+  <Head title={`${name} | Darko's Corner`} description={`${topic} ${aside}`} />
   <body>
-    <main class="flex flex-col items-center justify-center p-4 pt-10">
-      <img src={profile.data.avatar} alt="avatar" class="w-32 h-32 rounded-full" />
-      <h1 class="text-2xl mt-4">{profile.data.name}</h1>
-      <section class="text-sm max-w-[400px] text-center">
-        <Content />
-      </section>
-      <nav>
-        <ul class="flex divide-x divide-blue-700 p-2">
-          <li class="text-lg"><a class="block px-2 text-blue-500" href="/">Links</a></li>
-          <li class="text-lg"><a class="block px-2 text-blue-500" href="/postlinks">Posts</a></li>
-        </ul>
-      </nav>
-      <ul class="flex flex-col gap-y-4 pt-10 min-w-[400px]">
-        {
-          links.sort((a, b) => {
-            if (a.data.order < b.data.order) {
-              return -1;
-            }
-            if (a.data.order > b.data.order) {
-              return 1;
-            }
-            return 0;
-          }).map((link) => (
-            <li class="border border-black border-2 w-full text-center p-4 text-xl font-semibold">
-              <a href={link.data.url} class="block">
-                {link.data.title}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="flex gap-4 items-center justify-center flex-wrap pt-10">
-        {
-          socials.sort((a, b) => {
-            if (a.data.order < b.data.order) {
-              return -1;
-            }
-            if (a.data.order > b.data.order) {
-              return 1;
-            }
-            return 0;
-          }).map((social) => (
-            <li class="border border-black border-2 rounded-full">
-              <a href={social.data.url} class="block p-4">
-                <SocialIcon id={social.data.icon[0]}>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <Stage />
+    <main>
+      <div class="intro">
+        <h1>{name}</h1>
+        <p>{topic} <span class="aside">{aside}</span></p>
+      </div>
+      <div class="links"><MainLinks /></div>
+      <div class="social"><SocialLinks /></div>
     </main>
   </body>
 </html>
+
+<style>
+  main {
+    display: grid;
+    gap: 1.25rem;
+    width: min(100% - 2 * var(--gutter), var(--page-max));
+    margin: 1rem auto 0;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* The line breaks before the parenthesis, not in it. */
+  .aside {
+    display: inline-block;
+  }
+
+  @media (min-width: 60rem) {
+    main {
+      grid-template: "intro links" auto "social links" 1fr / 5fr 6fr;
+      gap: 1.5rem 4rem;
+      margin-top: 2.5rem;
+    }
+
+    .intro {
+      grid-area: intro;
+    }
+
+    .links {
+      grid-area: links;
+    }
+
+    .social {
+      grid-area: social;
+    }
+  }
+</style>

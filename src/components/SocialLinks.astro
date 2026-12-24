@@ -1,0 +1,58 @@
+---
+import type { SvgComponent } from "astro/types";
+import { socials } from "../data/links";
+
+const icons = import.meta.glob<{ default: SvgComponent }>("../assets/icons/*.svg", { eager: true });
+const items = socials.map(({ icon, ...social }) => ({
+  ...social,
+  Icon: icons[`../assets/icons/${icon}.svg`].default,
+}));
+---
+
+<nav aria-label="Social profiles">
+  <ul role="list">
+    {
+      items.map(({ label, url, Icon }) => (
+        <li>
+          <a href={url} rel="me" aria-label={label}>
+            <Icon width="24" height="24" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    /* The icons, not their tap areas, line up with the text. */
+    margin: 0 0 0 -0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--muted);
+    transition: color 120ms var(--ease-out);
+  }
+
+  /* The first tap area starts near the screen edge, so the ring stays close. */
+  a:focus-visible {
+    outline-offset: 0;
+  }
+
+  a:hover {
+    color: var(--amber);
+  }
+
+  a:active {
+    color: var(--amber-light);
+  }
+</style>

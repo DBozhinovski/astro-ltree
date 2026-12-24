@@ -1,0 +1,111 @@
+---
+import { Picture } from "astro:assets";
+import drawing from "../assets/fuzz-lever-machine.png";
+---
+
+<header class="stage">
+  <div class="stage__sleeve">
+    <p class="wordmark">Darko's Corner</p>
+    <div class="scene">
+      <Picture
+        src={drawing}
+        alt="A round, fluffy creature pulls the lever of a homemade machine. The machine lights a bulb, and a cable connects it to a laptop."
+        formats={["avif", "webp"]}
+        fallbackFormat="png"
+        widths={[480, 768, 1046]}
+        sizes="(min-width: 76rem) 56rem, (min-width: 60rem) 74vw, 100vw"
+        priority
+      />
+    </div>
+  </div>
+</header>
+
+<style>
+  .stage {
+    overflow-x: clip;
+  }
+
+  .stage__sleeve {
+    container-type: inline-size;
+    width: min(100% - 2 * var(--gutter), var(--page-max));
+    margin-inline: auto;
+  }
+
+  /* The sunset stripes from darko.io. The line height keeps the stripes over the whole glyph. */
+  .wordmark {
+    width: fit-content;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: min(13.5cqi, 5.5rem);
+    line-height: 1.15;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(
+      180deg,
+      var(--band-1) 0 34%,
+      var(--band-2) 34% 52%,
+      var(--band-3) 52% 70%,
+      var(--band-4) 70%
+    );
+    background-clip: text;
+  }
+
+  .scene {
+    position: relative;
+    margin: 1rem calc(-1 * var(--gutter)) 0;
+  }
+
+  .scene :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The drawn floor continues to both edges of the page. The line is at 324.5px of the 422px drawing. */
+  .scene::before,
+  .scene::after {
+    content: "";
+    position: absolute;
+    top: 76.9%;
+    width: 100vw;
+    height: max(1px, 0.45%);
+    background: color-mix(in srgb, var(--ink) 85%, transparent);
+  }
+
+  .scene::before {
+    right: 99.2%;
+  }
+
+  .scene::after {
+    left: 99.2%;
+  }
+
+  @media (min-width: 60rem) {
+    /* The wordmark uses the empty space above the laptop. */
+    .stage__sleeve {
+      display: grid;
+    }
+
+    .stage__sleeve > * {
+      grid-area: 1 / 1;
+    }
+
+    .wordmark {
+      align-self: start;
+      font-size: 7cqi;
+    }
+
+    .scene {
+      justify-self: end;
+      width: 78cqi;
+      margin: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .wordmark {
+      color: CanvasText;
+      background: none;
+    }
+  }
+</style>
