@@ -6,9 +6,8 @@
 export const links = [
   { label: "Darko's Corner on YouTube", url: "https://www.youtube.com/@DarkoBozhinovski" },
   { label: "My blog", url: "https://darko.io" },
+  { label: "WhatTheStack conference", url: "https://wts.sh" },
   { label: "BeerJS Skopje", url: "https://beerjs.mk" },
-  { label: "The CodePub podcast", url: "https://codepub.dev" },
-  { label: "DeveD", url: "https://deved.mk" },
 ];
 
 /** The icon is the name of an SVG file in src/assets/icons. */
